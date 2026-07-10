@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', sans-serif;
+}
+
+html {
+  scrollbar-gutter: stable;
+  background-color: #111111;
+}
+
+body {
+  background-color: #111111;
+  color: #f5f5f5;
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom cursor overrides for desktop screens only */
+.custom-cursor-container {
+  display: none;
+}
+
+@media (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  [role='button'],
+  select,
+  textarea,
+  input {
+    cursor: none !important;
+  }
+  .custom-cursor-container {
+    display: block;
+  }
+}
+
+/* Lenis smooth scrolling compatibility */
+html.lenis-stopped {
+  overflow: hidden !important;
+}
+
+/* Custom Marquee Animations */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 50s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 35s linear infinite;
+}
